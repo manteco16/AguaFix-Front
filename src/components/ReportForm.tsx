@@ -9,6 +9,8 @@ import {
 import { createReport } from '../api';
 import type { Severity } from '../types';
 
+const MAX_PHOTO_SIZE_BYTES = 8 * 1024 * 1024;
+
 interface ReportFormProps {
   onCreated: () => void;
 }
@@ -36,6 +38,25 @@ export function ReportForm({ onCreated }: ReportFormProps) {
 
   function handlePhoto(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0] ?? null;
+
+    setError('');
+
+    if (file && !file.type.startsWith('image/')) {
+      event.target.value = '';
+      setPhoto(null);
+      setPreview('');
+      setError('Selecciona un archivo de imagen válido.');
+      return;
+    }
+
+    if (file && file.size > MAX_PHOTO_SIZE_BYTES) {
+      event.target.value = '';
+      setPhoto(null);
+      setPreview('');
+      setError('La foto debe pesar menos de 8 MB.');
+      return;
+    }
+
     setPhoto(file);
     setPreview(file ? URL.createObjectURL(file) : '');
   }
@@ -91,6 +112,7 @@ export function ReportForm({ onCreated }: ReportFormProps) {
         ref={formRef}
         onSubmit={handleSubmit}
         className="form report-form"
+        aria-busy={loading}
       >
         <label>
           Dirección
@@ -142,7 +164,7 @@ export function ReportForm({ onCreated }: ReportFormProps) {
         </div>
 
         <label>
-          Foto de la fuga
+          Foto de la fuga (máximo 8 MB)
           <input
             type="file"
             accept="image/*"
@@ -159,8 +181,16 @@ export function ReportForm({ onCreated }: ReportFormProps) {
           />
         )}
 
-        {error && <p className="alert error">{error}</p>}
-        {success && <p className="alert success">{success}</p>}
+        {error && (
+          <p className="alert error" role="alert">
+            {error}
+          </p>
+        )}
+        {success && (
+          <p className="alert success" role="status">
+            {success}
+          </p>
+        )}
 
         <button type="submit" className="primary" disabled={loading}>
           {loading ? 'Enviando reporte...' : 'Enviar reporte'}
