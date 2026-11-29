@@ -59,10 +59,11 @@ export function AuthPanel({ onAuth }: AuthPanelProps) {
           <p>Reporta fugas de agua en tu comunidad</p>
         </div>
 
-        <div className="auth-tabs">
+        <div className="auth-tabs" role="group" aria-label="Tipo de acceso">
           <button
             type="button"
             className={mode === 'login' ? 'active' : ''}
+            aria-pressed={mode === 'login'}
             onClick={() => switchMode('login')}
           >
             Iniciar sesión
@@ -70,13 +71,18 @@ export function AuthPanel({ onAuth }: AuthPanelProps) {
           <button
             type="button"
             className={mode === 'register' ? 'active' : ''}
+            aria-pressed={mode === 'register'}
             onClick={() => switchMode('register')}
           >
             Registrarme
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="form">
+        <form
+          onSubmit={handleSubmit}
+          className="form"
+          aria-busy={loading}
+        >
           {mode === 'register' && (
             <label>
               Nombre
@@ -118,7 +124,11 @@ export function AuthPanel({ onAuth }: AuthPanelProps) {
             />
           </label>
 
-          {error && <p className="alert error">{error}</p>}
+          {error && (
+            <p className="alert error" role="alert">
+              {error}
+            </p>
+          )}
 
           <button type="submit" className="primary" disabled={loading}>
             {loading

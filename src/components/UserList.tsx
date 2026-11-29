@@ -46,8 +46,16 @@ export function UserList() {
         <p>Cuentas creadas en AguaFix (sin mostrar contraseñas).</p>
       </div>
 
-      {loading && <p className="muted">Cargando usuarios...</p>}
-      {error && <p className="alert error">{error}</p>}
+      {loading && (
+        <p className="muted" role="status">
+          Cargando usuarios...
+        </p>
+      )}
+      {error && (
+        <p className="alert error" role="alert">
+          {error}
+        </p>
+      )}
 
       {!loading && !error && users.length === 0 && (
         <p className="muted">Todavía no hay usuarios registrados.</p>

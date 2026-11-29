@@ -54,8 +54,16 @@ export function ReportList({ refreshKey }: ReportListProps) {
         </button>
       </div>
 
-      {loading && <p className="muted">Cargando reportes...</p>}
-      {error && <p className="alert error">{error}</p>}
+      {loading && (
+        <p className="muted" role="status">
+          Cargando reportes...
+        </p>
+      )}
+      {error && (
+        <p className="alert error" role="alert">
+          {error}
+        </p>
+      )}
 
       {!loading && !error && reports.length === 0 && (
         <p className="muted">
